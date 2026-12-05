@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fffdf7;
+  --color-ink: #1e293b;
+  --color-ink-muted: #526075;
+  --color-coral: #ff6b6b;
+  --color-sunny: #ffd166;
+  --color-mint: #06d6a0;
+  --color-sky: #3a86ff;
+  --color-lavender: #8338ec;
+
+  --font-display: var(--font-montserrat), var(--font-gujarati), var(--font-devanagari), "Montserrat", "Montserrat Fallback", sans-serif;
+  --font-sans: var(--font-montserrat), var(--font-gujarati), var(--font-devanagari), "Montserrat", "Montserrat Fallback", sans-serif;
+}
+
+:root {
+  color-scheme: light only;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: #fffdf7;
+  color: #1e293b;
+  font-family: var(--font-montserrat), var(--font-gujarati), var(--font-devanagari), "Montserrat", "Montserrat Fallback", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-montserrat), var(--font-gujarati), var(--font-devanagari), "Montserrat", "Montserrat Fallback", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* 3D Playful Surfaces & Shadows */
+.kiddo-shadow {
+  box-shadow:
+    0 12px 28px -10px rgba(30, 41, 59, 0.1),
+    0 4px 10px -4px rgba(30, 41, 59, 0.05),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+.kiddo-shadow-hover {
+  transform-style: preserve-3d;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kiddo-shadow-hover:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow:
+    0 24px 40px -14px rgba(30, 41, 59, 0.15),
+    0 10px 18px -6px rgba(58, 134, 255, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* 3D Toy Cube / Floating Animations */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes float3D {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 20px) rotateX(4deg) rotateY(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 32px) rotateX(-4deg) rotateY(5deg);
+  }
+}
+
+@keyframes float3DReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 24px) rotateX(-4deg) rotateY(4deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 38px) rotateX(5deg) rotateY(-5deg);
+  }
+}
+
+@keyframes bouncePop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
+@keyframes wigglePlayful {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes spinGentle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cloudDrift {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(14px) translateY(-4px);
+  }
+}
+
+@keyframes popIn3D {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(22px) rotateX(8deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-3d {
+  animation: float3D 4.6s ease-in-out infinite;
+}
+
+.animate-float-3d-reverse {
+  animation: float3DReverse 5.4s ease-in-out infinite;
+}
+
+.animate-bounce-pop {
+  animation: bouncePop 3.4s ease-in-out infinite;
+}
+
+.animate-wiggle-playful {
+  animation: wigglePlayful 3.2s ease-in-out infinite;
+}
+
+.animate-spin-gentle {
+  animation: spinGentle 18s linear infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 7s ease-in-out infinite;
+}
+
+.animate-pop-3d {
+  animation: popIn3D 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-3d,
+  .animate-float-3d-reverse,
+  .animate-bounce-pop,
+  .animate-wiggle-playful,
+  .animate-spin-gentle,
+  .animate-cloud-drift,
+  .animate-pop-3d {
+    animation: none !important;
+  }
+
+  .kiddo-shadow-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* Print-friendly rules for printable worksheets and coloring sheets */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: 2px solid #cbd5e1 !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    break-inside: avoid;
+  }
+}
